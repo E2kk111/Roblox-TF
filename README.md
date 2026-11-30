@@ -1,74 +1,69 @@
-# DIRTSTORM XT™ — Design Your XT Truck & Race
+# THRILLVERSE™ — The Complete Virtual World
 
 **ThrillFusion Group™ — Born in Africa. Built for the World.**
+**XVERSE™ — One Platform. All the Thrill.**
 
-> 8 drawing books × 24 challenges × 6 ThrillVerse creatures — all FREE.
+> 6 interconnected zones • 24 drawing-book challenges • 6 ThrillVerse creatures • THE AKIBULA ocean festival — ALL FREE
 
 ## What is this?
 
-Dirtstorm XT™ is a **free-to-play** Roblox arcade racing experience tied to an 8-book children's drawing collection. Players customize monster trucks, race through arena gates, discover ThrillVerse creatures, and complete drawing-book challenges — all without any purchases, gambling, or pay-to-win mechanics.
+The ThrillVerse is a **free-to-play** Roblox metaverse experience built by ThrillFusion Group™. Players spawn in the XVERSE Plaza — a central hub with portal arches leading to five interconnected worlds. Every zone, every creature, every customization is free. No purchase gates between worlds.
 
-## v1.0 Features
+## The Worlds
 
-### Arena
-- Dirt oval track with barriers, infield grass, and arena signage
-- **4 ramps** for jumps and stunts
-- **6 sequential checkpoint gates** for lap racing
-- **10 floating rings** for collection challenges
-- **4 ThrillVerse portals** to discover
-- **8 crush targets** (barrels) for destruction challenges
+### 🌐 XVERSE Plaza (Hub)
+The central monument plaza. Five portal arches radiate outward, each leading to a different world. Twelve marble pillars frame the perimeter. A rotating golden ring crowns the central monument.
 
-### Truck Customization (all FREE)
-- **8 paint colors**: Blue, Red, Gold, Green, Purple, Orange, Black, White
-- **8 decals**: Flames, Lightning, Skull, Stars, Checkerboard, ThrillVerse, Mudslinger, DirtDevil
-- **8 accessories**: RoofLight, Spoiler, Exhaust, FlagPole, BullBar, MudFlaps, RollCage, Antennae
+### 🚛 Dirtstorm XT Arena
+Monster truck racing with full customization garage. 8 paint colors, 8 decals, 8 accessories. 6-gate checkpoint racing, lap timing, leaderboard. 24 drawing-book challenges across 8 children's books. 4 ramps, 10 rings, 4 portals, 8 crush targets.
 
-### Drawing-Book Challenges (24 total)
-Each challenge corresponds to one of the 8 books. No book purchase required.
+### 🌊 THE AKIBULA — Afro-Caribbean Ocean Festival & Luxury Resort
+Six commercial experiences built on an ocean:
+- **XVERSE Ocean Festival** — floating stages and light shows
+- **Grand Resort** — luxury beachfront with cabanas
+- **Adrenaline at Sea** — jet ski courses and wave rider ramps
+- **Heritage 54** — 54 pavilions celebrating African and Caribbean nations
+- **Wellness Cove** — meditation gardens and healing fountain
+- **XVERSE Ocean Arena** — competitive ocean racing
 
-| Book | Title | Challenges |
-|------|-------|------------|
-| 1 | Monster Trucks | Big Air Jump, Mud Run, Crush Zone |
-| 2 | Extreme Stunts | Barrel Roll Alley, Drift King, Hang Time |
-| 3 | ThrillVerse Creatures | Creature Scout, Creature Snap, Full Codex |
-| 4 | Design Your XT Truck | Fresh Paint, Sticker Bomb, Full Build |
-| 5 | Heroes & Drivers | Triple Threat, Iron Driver, Speed Demon |
-| 6 | Racing & Arenas | Gate Master, Clean Racer, Arena Explorer |
-| 7 | Activities & Puzzles | Ring Runner, Maze Runner, Beat the Clock |
-| 8 | ThrillVerse Worlds | Portal Jumper, Star Collector, ThrillVerse Champion |
+### 🦎 ThrillVerse Sanctuary
+Wild creature zone with five biomes (Mud Flats, Crystal Ridge, Deep Grove, Dust Bowl, Fire Ring). Double creature population — the best place to fill the codex. All 6 species roam here: Mudcrawler, Sparkfin, Boulderback, Dustwhirl, Thrillmaw, and the legendary Goldwing.
 
-### ThrillVerse Creatures (6 species)
-| Creature | Rarity | Habitat |
-|----------|--------|---------|
-| Mudcrawler 🐛 | Common | Track |
-| Sparkfin ⚡ | Common | Barriers |
-| Boulderback 🪨 | Uncommon | Ramps |
-| Dustwhirl 🌪️ | Uncommon | Infield |
-| Thrillmaw 🐲 | Rare | Active races |
-| Goldwing ✨ | Legendary | Sky |
+### ⛰️ Adrenaline Peak
+Mountain stunt course. 12-segment spiral ramp winding up a central mountain. Launch ramp at the summit for maximum airtime. Landing pad at the base.
 
-### Multiplayer
-- Per-player truck spawning and customization
-- Shared arena with independent lap tracking
-- Leaderboard: Laps, Stars, Best Lap time
+### 🎵 Akibula Fusion Nights
+Concert and social zone. Main stage with DJ booth, speaker stacks, neon light towers in six colors. Dark neon dance floor. Music · Light · Culture.
+
+## Portal System
+
+Every zone has return portals back to the XVERSE Hub. Additional cross-zone shortcuts:
+- Akibula ↔ Fusion Nights (walk between them)
+- Dirtstorm ↔ Adrenaline Peak (stunt zone shortcut)
+- Creature Sanctuary ↔ Akibula (ocean trail)
+
+Players can also open the **World Map** (🗺️ button, bottom-right) and teleport directly to any zone.
 
 ## Project Structure (Rojo)
 
 ```
-DirtstormXT/
-├── default.project.json          ← Rojo project file
+ThrillVerse/
+├── default.project.json
 ├── src/
 │   ├── server/
-│   │   └── DirtstormServer.server.lua    ← Arena builder, physics, challenges, creatures
+│   │   ├── DirtstormServer.server.lua    ← Dirtstorm XT arena + racing + challenges
+│   │   └── XverseHub.server.lua          ← XVERSE hub, Akibula, Sanctuary, Peak, Fusion Nights, portals
 │   ├── client/
-│   │   └── DirtstormGarage.client.lua    ← Full UI: garage, challenges, codex, HUD
+│   │   ├── DirtstormGarage.client.lua    ← Truck garage, challenge tracker, creature codex, race HUD
+│   │   └── XverseMap.client.lua          ← World map, zone banners, teleport UI, transitions
 │   └── shared/
-│       ├── GameConfig.lua                ← All tuning constants
+│       ├── GameConfig.lua                ← Tuning constants
 │       └── Data/
 │           ├── init.lua                  ← Barrel module
-│           ├── ChallengeData.lua         ← 24 challenge definitions (8 books × 3)
+│           ├── ChallengeData.lua         ← 24 challenges (8 books × 3)
 │           ├── CreatureData.lua          ← 6 creature species + spawn rules
-│           └── TruckData.lua             ← Truck parts, wheels, accessories
+│           ├── TruckData.lua             ← Truck parts + accessories
+│           └── WorldData.lua             ← 6 zones + portals + Akibula sections + branding
 └── README.md
 ```
 
@@ -78,44 +73,48 @@ DirtstormXT/
 1. Install [Rojo](https://rojo.space) and the Roblox Studio plugin.
 2. Run `rojo serve` in this directory.
 3. Connect from Roblox Studio.
-4. Press Play.
+4. Press Play — you spawn in the XVERSE Plaza.
 
 ### Manual (no Rojo)
 1. Create a new **Baseplate** experience in Roblox Studio.
-2. Under **ReplicatedStorage**, create a Folder named `Shared` and add all files from `src/shared/` as ModuleScripts (preserving folder structure for `Data/`).
-3. Under **ServerScriptService**, insert a Script and paste `src/server/DirtstormServer.server.lua`.
-4. Under **StarterPlayer > StarterPlayerScripts**, insert a LocalScript and paste `src/client/DirtstormGarage.client.lua`.
+2. Under **ReplicatedStorage**, create `Shared/Data/` folders and add all shared modules as ModuleScripts.
+3. Under **ServerScriptService**, add both server scripts.
+4. Under **StarterPlayer > StarterPlayerScripts**, add both client scripts.
 5. Press Play.
 
 ## Child Safety
 
 - **All gameplay is FREE** — no in-app purchases, no premium currency, no loot boxes
-- **No pay-to-win** — cosmetic customizations only, no competitive advantage
-- **No data collection** — stars are session-only, no persistent player data stored
-- **No external links** — no URLs, no social media, no ads
-- **No trading** — items cannot be exchanged between players
-- **No gambling mechanics** — all rewards are earned through play
-- **No chat-driven interactions** — standard Roblox chat filters apply
-- **Age-appropriate content** — monster trucks, creatures, and racing only
+- **No purchase gates** — every zone accessible to every player immediately
+- **No pay-to-win** — cosmetic customizations only
+- **No data collection** — stars are session-only, no persistent data
+- **No external links** — no URLs, social media, or ads
+- **No trading** — items cannot be exchanged
+- **No gambling** — all rewards earned through play
+- **Age-appropriate** — monster trucks, ocean festivals, creatures, music
 
-## Important Limitations
+## Limitations
 
 This is a **prototype** for Roblox Studio testing. Before publishing:
 
-- [ ] Validate truck physics and seated movement in Studio
-- [ ] Test mobile controls and UI scaling
-- [ ] Test multiplayer spawning with 2+ players
+- [ ] Validate all zone loading and teleportation in Studio
+- [ ] Test mobile UI scaling across all zones
+- [ ] Test multiplayer with 2+ players across zones
+- [ ] Performance profiling (many parts across 6 zones)
 - [ ] Complete Roblox moderation and policy review
-- [ ] Accessibility testing (color contrast, control alternatives)
-- [ ] Performance profiling for target device specs
-- [ ] The truck uses simplified scripted movement — not production VehicleSeat physics
-- [ ] Stars are session-only and not saved between sessions
+- [ ] Accessibility testing
+- [ ] The truck uses simplified scripted movement
+- [ ] Stars are session-only and not saved
 
-## License
+## Credits
 
-Original concept by ThrillFusion Group™. Not affiliated with Roblox Corporation.
+**ThrillFusion Group™** — a division of Kadaba Enterprise LLC
+- Dirtstorm XT™ — 8-book children's drawing collection
+- THE AKIBULA™ — Afro-Caribbean Ocean Festival & Luxury Resort
+- XVERSE™ — ThrillFusion digital entertainment platform
+- Akibula Fusion Nights™ — concert and culture event format
 
 ---
 
-*DIRTSTORM XT™ is a trademark of ThrillFusion Group™, a division of Kadaba Enterprise LLC.*
-*XVERSE™, ThrillVerse™ are trademarks of ThrillFusion Group™.*
+*All trademarks are property of ThrillFusion Group™ / Kadaba Enterprise LLC.*
+*Original concept; not affiliated with Roblox Corporation.*

@@ -40,7 +40,7 @@ local function getOrCreate(class, name, parent)
 	return obj
 end
 
-local Remotes = Instance.new("Folder"); Remotes.Name = "DirtstormRemotes"; Remotes.Parent = ReplicatedStorage
+local Remotes = getOrCreate("Folder", "DirtstormRemotes", ReplicatedStorage)
 local CustomizeEvent    = getOrCreate("RemoteEvent", "Customize", Remotes)
 local DecalEvent        = getOrCreate("RemoteEvent", "SetDecal", Remotes)
 local AccessoryEvent    = getOrCreate("RemoteEvent", "ToggleAccessory", Remotes)

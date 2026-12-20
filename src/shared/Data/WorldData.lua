@@ -21,7 +21,7 @@ WorldData.Zones = {
 		desc        = "The central hub of the ThrillVerse. Portals radiate outward to every world.",
 		icon        = "🌐",
 		color       = Color3.fromRGB(245, 179, 24),  -- ThrillFusion gold
-		origin      = Vector3.new(0, 5, 0),
+		origin      = Vector3.new(600, 5, 600),
 		radius      = 120,
 		groundColor = Color3.fromRGB(35, 38, 48),
 		groundMat   = Enum.Material.Marble,
@@ -36,7 +36,7 @@ WorldData.Zones = {
 		desc        = "Monster truck racing, customization garage, and 24 drawing-book challenges.",
 		icon        = "🚛",
 		color       = Color3.fromRGB(220, 43, 48),   -- ThrillFusion red
-		origin      = Vector3.new(600, 0, 0),
+		origin      = Vector3.new(0, 0, 0),
 		radius      = 200,
 		groundColor = Color3.fromRGB(124, 81, 48),
 		groundMat   = Enum.Material.Ground,
@@ -102,6 +102,19 @@ WorldData.Zones = {
 		groundMat   = Enum.Material.Neon,
 		isHub       = false,
 	},
+	{
+		id = "edo_quest",
+		name = "EDO QUEST",
+		subtitle = "Explore the Kingdom. Unlock the Adventure.",
+		desc = "Discover fictional artisan, story and nature stations inspired by Edo.",
+		icon = "🌿",
+		color = Color3.fromRGB(192, 102, 54),
+		origin = Vector3.new(1200, 0, 600),
+		radius = 100,
+		groundColor = Color3.fromRGB(153, 91, 53),
+		groundMat = Enum.Material.Ground,
+		isHub = false,
+	},
 }
 
 -- Quick lookup
@@ -121,6 +134,8 @@ WorldData.Portals = {
 	{ from = "xverse_hub",   to = "creature_sanctuary",  label = "Explore the Sanctuary" },
 	{ from = "xverse_hub",   to = "adrenaline_peak",    label = "Climb Adrenaline Peak" },
 	{ from = "xverse_hub",   to = "fusion_nights",      label = "Enter Fusion Nights" },
+
+	{ from = "xverse_hub", to = "edo_quest", label = "Discover EDO QUEST" },
 
 	-- Cross-zone connections
 	{ from = "akibula_ocean",    to = "fusion_nights",  label = "Walk to Fusion Nights" },

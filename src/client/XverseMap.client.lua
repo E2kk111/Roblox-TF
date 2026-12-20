@@ -119,8 +119,10 @@ mapOverlay.Parent = gui
 
 local mapPanel = Instance.new("Frame")
 mapPanel.Name = "MapPanel"
-mapPanel.Size = UDim2.fromOffset(600, 450)
-mapPanel.Position = UDim2.new(0.5, -300, 0.5, -225)
+mapPanel.Size = UDim2.new(.94, 0, .82, 0)
+mapPanel.AnchorPoint = Vector2.new(.5,.5)
+mapPanel.Position = UDim2.fromScale(.5,.5)
+local sizeLimit = Instance.new("UISizeConstraint"); sizeLimit.MaxSize = Vector2.new(620, 600); sizeLimit.Parent = mapPanel
 mapPanel.BackgroundColor3 = Color3.fromRGB(15, 18, 28)
 mapPanel.Parent = mapOverlay
 makeCorner(mapPanel, 16)
@@ -164,31 +166,27 @@ closeBtn.Activated:Connect(function()
 end)
 
 -- Zone cards on the map
-local mapCanvas = Instance.new("Frame")
+local mapCanvas = Instance.new("ScrollingFrame")
 mapCanvas.Size = UDim2.new(1, -20, 1, -70)
 mapCanvas.Position = UDim2.fromOffset(10, 65)
 mapCanvas.BackgroundTransparency = 1
+mapCanvas.BorderSizePixel = 0
+mapCanvas.ScrollBarThickness = 5
+mapCanvas.ScrollingDirection = Enum.ScrollingDirection.Y
+mapCanvas.CanvasSize = UDim2.new()
+mapCanvas.AutomaticCanvasSize = Enum.AutomaticSize.Y
 mapCanvas.Parent = mapPanel
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0,10)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Parent = mapCanvas
 
--- Layout: 3 columns × 2 rows
-local zoneLayout = {
-	xverse_hub         = { col = 1, row = 0 },
-	dirtstorm          = { col = 2, row = 0 },
-	akibula_ocean      = { col = 0, row = 0 },
-	creature_sanctuary = { col = 0, row = 1 },
-	adrenaline_peak    = { col = 2, row = 1 },
-	fusion_nights      = { col = 1, row = 1 },
-}
-
-for _, zone in ipairs(WorldData.Zones) do
-	local layout = zoneLayout[zone.id]
-	if not layout then continue end
-
-	local cardW, cardH = 185, 160
+for i, zone in ipairs(WorldData.Zones) do
+	local cardH = 140
 	local card = Instance.new("TextButton")
 	card.Name = zone.id
-	card.Size = UDim2.fromOffset(cardW, cardH)
-	card.Position = UDim2.fromOffset(layout.col * (cardW + 10), layout.row * (cardH + 10))
+	card.Size = UDim2.new(1, -8, 0, cardH)
+	card.LayoutOrder = i
 	card.BackgroundColor3 = Color3.fromRGB(25, 28, 40)
 	card.Text = ""
 	card.AutoButtonColor = true

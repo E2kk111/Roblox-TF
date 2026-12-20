@@ -441,13 +441,75 @@ frPortal.Transparency = 0.4; frPortal.CanCollide = false
 frPortal:SetAttribute("TargetZone", "xverse_hub")
 
 --------------------------------------------------------------------------------
+-- EDO QUEST: fictional heritage discovery village (not a replica of a real site)
+--------------------------------------------------------------------------------
+local edoData = WorldData.ByID.edo_quest
+local edoFolder = Instance.new("Folder"); edoFolder.Name = "EdoQuest"; edoFolder.Parent = worldRoot
+local eo = edoData.origin
+local clay = Color3.fromRGB(166, 89, 52)
+local gold = Color3.fromRGB(245, 179, 24)
+local green = Color3.fromRGB(52, 115, 71)
+block("VillageGround", Vector3.new(200, 2, 200), CFrame.new(eo + Vector3.new(0,-1,0)), clay, Enum.Material.Ground, edoFolder)
+block("DiscoveryPath", Vector3.new(12, .2, 160), CFrame.new(eo + Vector3.new(0,.1,0)), Color3.fromRGB(218,177,120), Enum.Material.Sand, edoFolder)
+makeSign("EDO QUEST", "Explore the Kingdom. Unlock the Adventure.", eo + Vector3.new(0,10,-65), Vector3.new(48,8,2), edoFolder)
+local stations = {
+	{id="craft", name="Artisan Workshop", desc="Imagine a pattern for your own artwork.", offset=Vector3.new(-48,0,-32), color=gold},
+	{id="story", name="Story Courtyard", desc="Create a story about a welcoming community.", offset=Vector3.new(48,0,-32), color=clay},
+	{id="nature", name="Nature Discovery", desc="Discover an original fictional wildlife companion.", offset=Vector3.new(0,0,47), color=green},
+}
+local discovered = {}
+for _, station in ipairs(stations) do
+	local pos = eo + station.offset
+	block("Pavilion_"..station.id, Vector3.new(28,1,24), CFrame.new(pos+Vector3.new(0,.5,0)), station.color, Enum.Material.SmoothPlastic, edoFolder)
+	for _, x in ipairs({-12,12}) do
+		for _, z in ipairs({-10,10}) do
+			block("Post_"..station.id, Vector3.new(2,10,2), CFrame.new(pos+Vector3.new(x,5,z)), clay, Enum.Material.Wood, edoFolder)
+		end
+	end
+	block("Roof_"..station.id, Vector3.new(30,1.5,26), CFrame.new(pos+Vector3.new(0,10,0)), station.color, Enum.Material.Wood, edoFolder)
+	local sign = makeSign(station.name, station.desc, pos+Vector3.new(0,6,-7), Vector3.new(22,5,1), edoFolder)
+	sign.CanCollide = false
+	local token = block("Discovery_"..station.id, Vector3.new(3,3,3), CFrame.new(pos+Vector3.new(0,2,0)), station.color, Enum.Material.Neon, edoFolder)
+	token.Shape=Enum.PartType.Ball; token.CanCollide=false
+	local prompt=Instance.new("ProximityPrompt")
+	prompt.ActionText="Discover"; prompt.ObjectText=station.name
+	prompt.MaxActivationDistance=12; prompt.HoldDuration=.4; prompt.Parent=token
+	prompt.Triggered:Connect(function(player)
+		local character=player.Character
+		local hrp=character and character:FindFirstChild("HumanoidRootPart")
+		local humanoid=character and character:FindFirstChildOfClass("Humanoid")
+		if not hrp or not humanoid or humanoid.Health<=0 or (hrp.Position-token.Position).Magnitude>14 then return end
+		local progress=discovered[player] or {}
+		discovered[player]=progress
+		if progress[station.id] then return end
+		progress[station.id]=true
+		local count=0
+		for _ in pairs(progress) do count+=1 end
+		player:SetAttribute("EdoDiscoveries",count)
+		if count==#stations then
+			player:SetAttribute("EdoExplorer",true)
+			NotifyEvt:FireClient(player,"EDO Explorer: all three discoveries complete!")
+		else
+			NotifyEvt:FireClient(player,station.name.." discovered ("..count.."/3)")
+		end
+	end)
+end
+Players.PlayerRemoving:Connect(function(player) discovered[player]=nil end)
+local edoReturn=block("Portal_xverse_hub",Vector3.new(14,14,3),CFrame.new(eo+Vector3.new(0,7,77)),gold,Enum.Material.Neon,edoFolder)
+edoReturn.Transparency=.4; edoReturn.CanCollide=false; edoReturn:SetAttribute("TargetZone","xverse_hub")
+makeSign("Return to XVERSE","Free travel",eo+Vector3.new(0,13,77),Vector3.new(18,4,1),edoFolder)
+
+--------------------------------------------------------------------------------
 -- TELEPORTATION SYSTEM
 --------------------------------------------------------------------------------
 local playerZones = {} -- track which zone each player is in
+local lastTeleport = {}
 
 local function teleportPlayer(player, targetZoneId)
 	local zone = WorldData.ByID[targetZoneId]
 	if not zone then return end
+	if os.clock() - (lastTeleport[player] or -10) < 1 then return end
+	lastTeleport[player] = os.clock()
 
 	local character = player.Character
 	if not character then return end
@@ -455,7 +517,15 @@ local function teleportPlayer(player, targetZoneId)
 	if not humanoidRP then return end
 
 	-- Teleport to zone origin + small offset so they don't land inside portal
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health <= 0 then return end
+	if humanoid.SeatPart then
+		humanoid.Sit = false
+		task.wait(.1)
+		if player.Character ~= character or humanoid.SeatPart then return end
+	end
 	local targetPos = zone.origin + Vector3.new(0, 5, 20)
+	if targetZoneId == "dirtstorm" then targetPos = Vector3.new(-100,5,58) end
 	humanoidRP.CFrame = CFrame.new(targetPos)
 
 	playerZones[player] = targetZoneId
@@ -521,6 +591,7 @@ end)
 
 Players.PlayerRemoving:Connect(function(player)
 	playerZones[player] = nil
+	lastTeleport[player] = nil
 end)
 
 -- Client-initiated teleport (from zone map UI)
@@ -548,7 +619,7 @@ end)
 
 --------------------------------------------------------------------------------
 print("XVERSE ThrillVerse v1.0 loaded | ThrillFusion Group")
-print("  Zones: XVERSE Hub, Dirtstorm XT, THE AKIBULA, Sanctuary, Adrenaline Peak, Fusion Nights")
+print("  Zones: XVERSE Hub, Dirtstorm XT, THE AKIBULA, Sanctuary, Adrenaline Peak, Fusion Nights, EDO QUEST")
 print("  Akibula sections: Ocean Festival, Grand Resort, Adrenaline at Sea, Heritage 54, Wellness Cove, Ocean Arena")
-print("  Portal system: 5 hub portals + 3 cross-zone links + return portals")
+print("  Portal system: 6 hub portals + 3 cross-zone links + return portals")
 print("  ALL zones FREE to explore — no purchase gates")
